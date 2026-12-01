@@ -12,7 +12,7 @@
 # bumped to the matching 16.2.1 in the same step so the Docker-bundled
 # Cypress binary and the npm-installed one stay identical (Phase 2 flagged
 # the previous 16.1.1-image/16.2.1-latest split as a drift risk).
-FROM cypress/included:16.3.0@sha256:3efa8d156a094a6c13ddf3fba616e97f7492706685064b75a39823e1147eca97 AS base
+FROM cypress/included:16.5.0@sha256:160c5b9f08a50d3d57dcb979d06ddb21dab0d2e0cc1c30095a4926eba70679ef AS base
 
 # The image ships Chrome/Electron with an already-created non-root `node`
 # user (uid/gid 1000) and sets ENTRYPOINT ["cypress","run"] — verified at
