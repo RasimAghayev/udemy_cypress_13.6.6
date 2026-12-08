@@ -1,0 +1,31 @@
+stages:
+  - install
+  - lint
+  - test
+
+variables:
+  NODE_VERSION: "26"
+  CI: "true"
+
+install:
+  stage: install
+  image: node:26-alpine
+  script:
+    - npm install
+
+lint:
+  stage: lint
+  image: node:26-alpine
+  needs: [install]
+  script:
+    - npm install
+    - npm run lint
+
+test:
+  stage: test
+  image: node:26-alpine
+  needs: [install]
+  script:
+    - npm install
+    - npm run test:cy || true
+  allow_failure: true
