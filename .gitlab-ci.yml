@@ -1,0 +1,67 @@
+stages:
+  - lint
+  - secret-scan
+  - test
+  - docker-verify
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DOCKER_TLS_CERTDIR: ""
+  NODE_VERSION: "26"
+  CI: "true"
+  NO_COLOR: "1"
+
+.docker-before-script: &docker-before-script
+  - apk add --no-cache docker-cli docker-compose
+  - docker version
+
+lint:
+  stage: lint
+  image: node:26-alpine
+  script:
+    - npm ci --no-audit --no-fund
+    - npm run lint
+    - npm run format:check
+  allow_failure: false
+
+secret-scan:
+  stage: secret-scan
+  image: docker:28-cli
+  services:
+    - docker:28-dind
+  before_script: *docker-before-script
+  script:
+    - docker run --rm -v $(pwd):/src zricethezav/gitleaks:latest detect --source="/src" --verbose
+  allow_failure: true
+
+cypress-test:
+  stage: test
+  image: docker:28-cli
+  services:
+    - docker:28-dind
+  before_script: *docker-before-script
+  needs: [lint, secret-scan]
+  script:
+    - docker build --target test-run -t udemy-cypress-13-6-6:test-run .
+    - docker build --target test -t udemy-cypress-13-6-6:test .
+  artifacts:
+    paths:
+      - cypress/reports/
+    expire_in: 1 hour
+  parallel:
+    matrix:
+      - CONTAINER: 1
+      - CONTAINER: 2
+
+docker-verify:
+  stage: docker-verify
+  image: docker:28-cli
+  services:
+    - docker:28-dind
+  before_script: *docker-before-script
+  script:
+    - docker build --target test-run -t udemy-cypress-13-6-6:test-run .
+    - docker build --target test -t udemy-cypress-13-6-6:test .
+    - docker compose up --build --abort-on-container-exit --exit-code-from e2e
+    - docker compose down
+  allow_failure: true
