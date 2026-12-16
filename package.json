@@ -11,7 +11,7 @@
     "browser:cy": "cypress run --browser chrome",
     "browser:headed:cy": "cypress run --browser chrome --headed",
     "headed:cy": "cypress run --headed",
-    "dashboard:cy": "npx cypress run --record --key 9b15cfda-f84d-4bc8-bd7f-0244ee5ce53f",
+    "dashboard:cy": "cypress run --record",
     "scripts:all": "cypress run",
     "scripts:one": "cypress run --spec \"cypress\\e2e\\Tc01_FirstScript.spec.cy.js\"",
     "clean:reports:wn": "rmdir /S /Q cypress\\reports && mkdir cypress\\reports && mkdir cypress\\reports\\mocha && mkdir cypress\\reports\\mochareports",

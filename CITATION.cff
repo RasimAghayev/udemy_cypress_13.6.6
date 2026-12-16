@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "udemy_cypress_13.6.6"
+abstract: "Community standards and project documentation for udemy_cypress_13.6.6 (Node.js, Cypress, Docker, Make)."
+type: software
+authors:
+  - family-names: "Aghayev"
+    given-names: "Rasim"
+repository-code: "https://github.com/RasimAghayev/udemy_cypress_13.6.6"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-15"
+keywords: []
